@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zzyl.mapper.DeviceMapper">
+  <resultMap id="BaseResultMap" type="com.zzyl.entity.Device">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="iot_id" jdbcType="VARCHAR" property="iotId" />
+    <result column="binding_location" jdbcType="VARCHAR" property="bindingLocation" />
+    <result column="location_type" jdbcType="INTEGER" property="locationType" />
+    <result column="physical_location_type" jdbcType="INTEGER" property="physicalLocationType" />
+    <result column="device_name" jdbcType="VARCHAR" property="deviceName" />
+    <result column="nickname" jdbcType="VARCHAR" property="nickname" />
+    <result column="product_key" jdbcType="VARCHAR" property="productKey" />
+    <result column="product_name" jdbcType="VARCHAR" property="productName" />
+    <result column="device_description" jdbcType="VARCHAR" property="deviceDescription" />
+    <result column="have_entrance_guard" jdbcType="INTEGER" property="haveEntranceGuard" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="create_by" jdbcType="BIGINT" property="createBy" />
+    <result column="update_by" jdbcType="BIGINT" property="updateBy" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, iot_id, binding_location, location_type, physical_location_type, device_name, 
+    nickname, product_key, product_name, device_description, have_entrance_guard, create_time, 
+    update_time, create_by, update_by, remark
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from device
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from device
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.zzyl.entity.Device">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into device (iot_id, binding_location, location_type, 
+      physical_location_type, device_name, nickname, 
+      product_key, product_name, device_description, 
+      have_entrance_guard, create_time, update_time, 
+      create_by, update_by, remark
+      )
+    values (#{iotId,jdbcType=VARCHAR}, #{bindingLocation,jdbcType=VARCHAR}, #{locationType,jdbcType=INTEGER}, 
+      #{physicalLocationType,jdbcType=INTEGER}, #{deviceName,jdbcType=VARCHAR}, #{nickname,jdbcType=VARCHAR}, 
+      #{productKey,jdbcType=VARCHAR}, #{productName,jdbcType=VARCHAR}, #{deviceDescription,jdbcType=VARCHAR}, 
+      #{haveEntranceGuard,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, 
+      #{createBy,jdbcType=BIGINT}, #{updateBy,jdbcType=BIGINT}, #{remark,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zzyl.entity.Device">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into device
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="iotId != null">
+        iot_id,
+      </if>
+      <if test="bindingLocation != null">
+        binding_location,
+      </if>
+      <if test="locationType != null">
+        location_type,
+      </if>
+      <if test="physicalLocationType != null">
+        physical_location_type,
+      </if>
+      <if test="deviceName != null">
+        device_name,
+      </if>
+      <if test="nickname != null">
+        nickname,
+      </if>
+      <if test="productKey != null">
+        product_key,
+      </if>
+      <if test="productName != null">
+        product_name,
+      </if>
+      <if test="deviceDescription != null">
+        device_description,
+      </if>
+      <if test="haveEntranceGuard != null">
+        have_entrance_guard,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="createBy != null">
+        create_by,
+      </if>
+      <if test="updateBy != null">
+        update_by,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="iotId != null">
+        #{iotId,jdbcType=VARCHAR},
+      </if>
+      <if test="bindingLocation != null">
+        #{bindingLocation,jdbcType=VARCHAR},
+      </if>
+      <if test="locationType != null">
+        #{locationType,jdbcType=INTEGER},
+      </if>
+      <if test="physicalLocationType != null">
+        #{physicalLocationType,jdbcType=INTEGER},
+      </if>
+      <if test="deviceName != null">
+        #{deviceName,jdbcType=VARCHAR},
+      </if>
+      <if test="nickname != null">
+        #{nickname,jdbcType=VARCHAR},
+      </if>
+      <if test="productKey != null">
+        #{productKey,jdbcType=VARCHAR},
+      </if>
+      <if test="productName != null">
+        #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceDescription != null">
+        #{deviceDescription,jdbcType=VARCHAR},
+      </if>
+      <if test="haveEntranceGuard != null">
+        #{haveEntranceGuard,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null">
+        #{createBy,jdbcType=BIGINT},
+      </if>
+      <if test="updateBy != null">
+        #{updateBy,jdbcType=BIGINT},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zzyl.entity.Device">
+    update device
+    <set>
+      <if test="iotId != null">
+        iot_id = #{iotId,jdbcType=VARCHAR},
+      </if>
+      <if test="bindingLocation != null">
+        binding_location = #{bindingLocation,jdbcType=VARCHAR},
+      </if>
+      <if test="locationType != null">
+        location_type = #{locationType,jdbcType=INTEGER},
+      </if>
+      <if test="physicalLocationType != null">
+        physical_location_type = #{physicalLocationType,jdbcType=INTEGER},
+      </if>
+      <if test="deviceName != null">
+        device_name = #{deviceName,jdbcType=VARCHAR},
+      </if>
+      <if test="nickname != null">
+        nickname = #{nickname,jdbcType=VARCHAR},
+      </if>
+      <if test="productKey != null">
+        product_key = #{productKey,jdbcType=VARCHAR},
+      </if>
+      <if test="productName != null">
+        product_name = #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceDescription != null">
+        device_description = #{deviceDescription,jdbcType=VARCHAR},
+      </if>
+      <if test="haveEntranceGuard != null">
+        have_entrance_guard = #{haveEntranceGuard,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null">
+        create_by = #{createBy,jdbcType=BIGINT},
+      </if>
+      <if test="updateBy != null">
+        update_by = #{updateBy,jdbcType=BIGINT},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zzyl.entity.Device">
+    update device
+    set iot_id = #{iotId,jdbcType=VARCHAR},
+      binding_location = #{bindingLocation,jdbcType=VARCHAR},
+      location_type = #{locationType,jdbcType=INTEGER},
+      physical_location_type = #{physicalLocationType,jdbcType=INTEGER},
+      device_name = #{deviceName,jdbcType=VARCHAR},
+      nickname = #{nickname,jdbcType=VARCHAR},
+      product_key = #{productKey,jdbcType=VARCHAR},
+      product_name = #{productName,jdbcType=VARCHAR},
+      device_description = #{deviceDescription,jdbcType=VARCHAR},
+      have_entrance_guard = #{haveEntranceGuard,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      create_by = #{createBy,jdbcType=BIGINT},
+      update_by = #{updateBy,jdbcType=BIGINT},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <insert id="batchInsert" keyColumn="id" keyProperty="id" parameterType="java.util.List" useGeneratedKeys="true">
+    <!--
+      WARNING - @mbg.generated
+      这个节点为代码生成工具生成，请不要修改!
+      @author hewei
+    -->
+    insert into device (iot_id, binding_location, location_type, physical_location_type, device_name, nickname, product_key, product_name, device_description, have_entrance_guard, create_time, update_time, create_by, update_by, remark)
+    values
+    <foreach collection="list" item="item" separator=",">
+       (#{item.iotId,jdbcType=VARCHAR}, #{item.bindingLocation,jdbcType=VARCHAR}, #{item.locationType,jdbcType=INTEGER}, #{item.physicalLocationType,jdbcType=INTEGER}, #{item.deviceName,jdbcType=VARCHAR}, #{item.nickname,jdbcType=VARCHAR}, #{item.productKey,jdbcType=VARCHAR}, #{item.productName,jdbcType=VARCHAR}, #{item.deviceDescription,jdbcType=VARCHAR}, #{item.haveEntranceGuard,jdbcType=INTEGER}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.updateTime,jdbcType=TIMESTAMP}, #{item.createBy,jdbcType=BIGINT}, #{item.updateBy,jdbcType=BIGINT}, #{item.remark,jdbcType=VARCHAR})
+    </foreach>
+  </insert>
+
+  <select id="selectByPage" resultType="com.zzyl.vo.DeviceVo">
+    select d.*, su.real_name as creator
+    from device d
+    left join sys_user su on d.create_by = su.id
+    <where>
+      <if test="productKey != null and productKey != ''">
+        and d.product_key = #{productKey}
+      </if>
+      <if test="locationType != null">
+        and d.location_type = #{locationType}
+      </if>
+      <if test="deviceName != null and deviceName != ''">
+        and d.device_name like concat('%',#{deviceName},'%')
+      </if>
+    </where>
+    order by d.create_time desc
+  </select>
+
+  <select id="selectByIotId" resultType="com.zzyl.vo.DeviceVo">
+    select d.*, su.real_name creator
+    from device d
+           left join sys_user su on d.create_by = su.id
+    where d.iot_id = #{iotId}
+  </select>
+</mapper>

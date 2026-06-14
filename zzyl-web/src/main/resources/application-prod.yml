@@ -1,0 +1,100 @@
+#服务配置
+server:
+  #端口
+  port: 9995
+  #服务编码
+  tomcat:
+    uri-encoding: UTF-8
+spring:
+  application:
+    name: zzyl
+  redis:
+    host: localhost
+    port: 6379
+  cache:
+    type: redis
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 6MB
+  #数据源配置
+  datasource:
+    druid:
+      driver-class-name: com.mysql.jdbc.Driver
+      url: jdbc:mysql://192.168.200.146:3306/zzyl?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      username: root
+      password: heima123
+
+# MyBatis配置
+mybatis:
+  #mapper配置文件
+  mapper-locations: classpath*:mapper*/*Mapper.xml
+  type-aliases-package: com.zzyl.entity
+  configuration:
+    # 这个配置会将执行的sql打印出来，在开发或测试的时候可以用
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰下划线转换
+    map-underscore-to-camel-case: true
+    use-generated-keys: true
+    default-statement-timeout: 60
+    default-fetch-size: 100
+logging:
+  config: classpath:logback.xml
+  level:
+    org.springframework.web.socket: debug
+knife4j:
+  enable: true
+zzyl:
+  framework:
+    security:
+      defaule-password: 888itcast.CN764%...
+      ignore-url:
+      #  - /**
+        - /customer/**
+        - /security/login
+        - /security/logout
+        - /doc.html
+        - /*-swagger/**
+        - /swagger-resources
+        - /v2/api-docs
+        - /webjars/**
+        - /common/**
+        - /ws/**
+    swagger:
+      swagger-path: com.zzyl.controller
+      title: 智慧养老服务
+      description: 智慧养老
+      contact-name: 黑马研究院
+      contact-url: www.itheima.com
+      contact-email: itheima@itcast.cn
+    jwt:
+      base64-encoded-secret-key: ${JWT_SECRET_KEY}
+      ttl: 3600000
+    oss:
+      endpoint: oss-cn-beijing.aliyuncs.com
+      accessKeyId: ${OSS_ACCESS_KEY_ID}
+      accessKeySecret: ${OSS_ACCESS_KEY_SECRET}
+      bucketName: heima-999
+  wechat:
+    appId: wxdb24b4833b7f9e23
+    appSecret: ${WECHAT_APP_SECRET}
+
+  aliyun:
+    accessKeyId: ${ALIYUN_ACCESS_KEY_ID}
+    accessKeySecret: ${ALIYUN_ACCESS_KEY_SECRET}
+    consumerGroupId: AgopSqvdX0NpfQyY0ZOF000100
+    regionId: cn-shanghai
+    iotInstanceId: iot-06z00idwtqe98iq
+    host: iot-06z00idwtqe98iq.amqp.iothub.aliyuncs.com
+  alert:
+    deviceMaintainerRole: 维修工
+    managerRole: 超级管理员

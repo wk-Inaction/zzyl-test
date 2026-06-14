@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zzyl.mapper.AlertDataMapper">
+  <resultMap id="BaseResultMap" type="com.zzyl.entity.AlertData">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="iot_id" jdbcType="VARCHAR" property="iotId" />
+    <result column="device_name" jdbcType="VARCHAR" property="deviceName" />
+    <result column="nickname" jdbcType="VARCHAR" property="nickname" />
+    <result column="product_key" jdbcType="VARCHAR" property="productKey" />
+    <result column="product_name" jdbcType="VARCHAR" property="productName" />
+    <result column="function_id" jdbcType="VARCHAR" property="functionId" />
+    <result column="access_location" jdbcType="VARCHAR" property="accessLocation" />
+    <result column="location_type" jdbcType="INTEGER" property="locationType" />
+    <result column="physical_location_type" jdbcType="INTEGER" property="physicalLocationType" />
+    <result column="device_description" jdbcType="VARCHAR" property="deviceDescription" />
+    <result column="data_value" jdbcType="VARCHAR" property="dataValue" />
+    <result column="alert_rule_id" jdbcType="BIGINT" property="alertRuleId" />
+    <result column="alert_reason" jdbcType="VARCHAR" property="alertReason" />
+    <result column="processing_result" jdbcType="VARCHAR" property="processingResult" />
+    <result column="processor_id" jdbcType="BIGINT" property="processorId" />
+    <result column="processor_name" jdbcType="VARCHAR" property="processorName" />
+    <result column="processing_time" jdbcType="TIMESTAMP" property="processingTime" />
+    <result column="type" jdbcType="INTEGER" property="type" />
+    <result column="status" jdbcType="INTEGER" property="status" />
+    <result column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="create_by" jdbcType="BIGINT" property="createBy" />
+    <result column="update_by" jdbcType="BIGINT" property="updateBy" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, iot_id, device_name, nickname, product_key, product_name, function_id, access_location, 
+    location_type, physical_location_type, device_description, data_value, alert_rule_id, 
+    alert_reason, processing_result, processor_id, processor_name, processing_time, type, 
+    status, user_id, create_time, update_time, create_by, update_by, remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from alert_data
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from alert_data
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.zzyl.entity.AlertData">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into alert_data (iot_id, device_name, nickname, 
+      product_key, product_name, function_id, 
+      access_location, location_type, physical_location_type, 
+      device_description, data_value, alert_rule_id, 
+      alert_reason, processing_result, processor_id, 
+      processor_name, processing_time, type, 
+      status, user_id, create_time, 
+      update_time, create_by, update_by, 
+      remark)
+    values (#{iotId,jdbcType=VARCHAR}, #{deviceName,jdbcType=VARCHAR}, #{nickname,jdbcType=VARCHAR}, 
+      #{productKey,jdbcType=VARCHAR}, #{productName,jdbcType=VARCHAR}, #{functionId,jdbcType=VARCHAR}, 
+      #{accessLocation,jdbcType=VARCHAR}, #{locationType,jdbcType=INTEGER}, #{physicalLocationType,jdbcType=INTEGER}, 
+      #{deviceDescription,jdbcType=VARCHAR}, #{dataValue,jdbcType=VARCHAR}, #{alertRuleId,jdbcType=BIGINT}, 
+      #{alertReason,jdbcType=VARCHAR}, #{processingResult,jdbcType=VARCHAR}, #{processorId,jdbcType=BIGINT}, 
+      #{processorName,jdbcType=VARCHAR}, #{processingTime,jdbcType=TIMESTAMP}, #{type,jdbcType=INTEGER}, 
+      #{status,jdbcType=INTEGER}, #{userId,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{createBy,jdbcType=BIGINT}, #{updateBy,jdbcType=BIGINT}, 
+      #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zzyl.entity.AlertData">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into alert_data
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="iotId != null">
+        iot_id,
+      </if>
+      <if test="deviceName != null">
+        device_name,
+      </if>
+      <if test="nickname != null">
+        nickname,
+      </if>
+      <if test="productKey != null">
+        product_key,
+      </if>
+      <if test="productName != null">
+        product_name,
+      </if>
+      <if test="functionId != null">
+        function_id,
+      </if>
+      <if test="accessLocation != null">
+        access_location,
+      </if>
+      <if test="locationType != null">
+        location_type,
+      </if>
+      <if test="physicalLocationType != null">
+        physical_location_type,
+      </if>
+      <if test="deviceDescription != null">
+        device_description,
+      </if>
+      <if test="dataValue != null">
+        data_value,
+      </if>
+      <if test="alertRuleId != null">
+        alert_rule_id,
+      </if>
+      <if test="alertReason != null">
+        alert_reason,
+      </if>
+      <if test="processingResult != null">
+        processing_result,
+      </if>
+      <if test="processorId != null">
+        processor_id,
+      </if>
+      <if test="processorName != null">
+        processor_name,
+      </if>
+      <if test="processingTime != null">
+        processing_time,
+      </if>
+      <if test="type != null">
+        type,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="createBy != null">
+        create_by,
+      </if>
+      <if test="updateBy != null">
+        update_by,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="iotId != null">
+        #{iotId,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceName != null">
+        #{deviceName,jdbcType=VARCHAR},
+      </if>
+      <if test="nickname != null">
+        #{nickname,jdbcType=VARCHAR},
+      </if>
+      <if test="productKey != null">
+        #{productKey,jdbcType=VARCHAR},
+      </if>
+      <if test="productName != null">
+        #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="functionId != null">
+        #{functionId,jdbcType=VARCHAR},
+      </if>
+      <if test="accessLocation != null">
+        #{accessLocation,jdbcType=VARCHAR},
+      </if>
+      <if test="locationType != null">
+        #{locationType,jdbcType=INTEGER},
+      </if>
+      <if test="physicalLocationType != null">
+        #{physicalLocationType,jdbcType=INTEGER},
+      </if>
+      <if test="deviceDescription != null">
+        #{deviceDescription,jdbcType=VARCHAR},
+      </if>
+      <if test="dataValue != null">
+        #{dataValue,jdbcType=VARCHAR},
+      </if>
+      <if test="alertRuleId != null">
+        #{alertRuleId,jdbcType=BIGINT},
+      </if>
+      <if test="alertReason != null">
+        #{alertReason,jdbcType=VARCHAR},
+      </if>
+      <if test="processingResult != null">
+        #{processingResult,jdbcType=VARCHAR},
+      </if>
+      <if test="processorId != null">
+        #{processorId,jdbcType=BIGINT},
+      </if>
+      <if test="processorName != null">
+        #{processorName,jdbcType=VARCHAR},
+      </if>
+      <if test="processingTime != null">
+        #{processingTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="userId != null">
+        #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null">
+        #{createBy,jdbcType=BIGINT},
+      </if>
+      <if test="updateBy != null">
+        #{updateBy,jdbcType=BIGINT},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zzyl.entity.AlertData">
+    update alert_data
+    <set>
+      <if test="iotId != null">
+        iot_id = #{iotId,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceName != null">
+        device_name = #{deviceName,jdbcType=VARCHAR},
+      </if>
+      <if test="nickname != null">
+        nickname = #{nickname,jdbcType=VARCHAR},
+      </if>
+      <if test="productKey != null">
+        product_key = #{productKey,jdbcType=VARCHAR},
+      </if>
+      <if test="productName != null">
+        product_name = #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="functionId != null">
+        function_id = #{functionId,jdbcType=VARCHAR},
+      </if>
+      <if test="accessLocation != null">
+        access_location = #{accessLocation,jdbcType=VARCHAR},
+      </if>
+      <if test="locationType != null">
+        location_type = #{locationType,jdbcType=INTEGER},
+      </if>
+      <if test="physicalLocationType != null">
+        physical_location_type = #{physicalLocationType,jdbcType=INTEGER},
+      </if>
+      <if test="deviceDescription != null">
+        device_description = #{deviceDescription,jdbcType=VARCHAR},
+      </if>
+      <if test="dataValue != null">
+        data_value = #{dataValue,jdbcType=VARCHAR},
+      </if>
+      <if test="alertRuleId != null">
+        alert_rule_id = #{alertRuleId,jdbcType=BIGINT},
+      </if>
+      <if test="alertReason != null">
+        alert_reason = #{alertReason,jdbcType=VARCHAR},
+      </if>
+      <if test="processingResult != null">
+        processing_result = #{processingResult,jdbcType=VARCHAR},
+      </if>
+      <if test="processorId != null">
+        processor_id = #{processorId,jdbcType=BIGINT},
+      </if>
+      <if test="processorName != null">
+        processor_name = #{processorName,jdbcType=VARCHAR},
+      </if>
+      <if test="processingTime != null">
+        processing_time = #{processingTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="type != null">
+        type = #{type,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null">
+        create_by = #{createBy,jdbcType=BIGINT},
+      </if>
+      <if test="updateBy != null">
+        update_by = #{updateBy,jdbcType=BIGINT},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zzyl.entity.AlertData">
+    update alert_data
+    set iot_id = #{iotId,jdbcType=VARCHAR},
+      device_name = #{deviceName,jdbcType=VARCHAR},
+      nickname = #{nickname,jdbcType=VARCHAR},
+      product_key = #{productKey,jdbcType=VARCHAR},
+      product_name = #{productName,jdbcType=VARCHAR},
+      function_id = #{functionId,jdbcType=VARCHAR},
+      access_location = #{accessLocation,jdbcType=VARCHAR},
+      location_type = #{locationType,jdbcType=INTEGER},
+      physical_location_type = #{physicalLocationType,jdbcType=INTEGER},
+      device_description = #{deviceDescription,jdbcType=VARCHAR},
+      data_value = #{dataValue,jdbcType=VARCHAR},
+      alert_rule_id = #{alertRuleId,jdbcType=BIGINT},
+      alert_reason = #{alertReason,jdbcType=VARCHAR},
+      processing_result = #{processingResult,jdbcType=VARCHAR},
+      processor_id = #{processorId,jdbcType=BIGINT},
+      processor_name = #{processorName,jdbcType=VARCHAR},
+      processing_time = #{processingTime,jdbcType=TIMESTAMP},
+      type = #{type,jdbcType=INTEGER},
+      status = #{status,jdbcType=INTEGER},
+      user_id = #{userId,jdbcType=BIGINT},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      create_by = #{createBy,jdbcType=BIGINT},
+      update_by = #{updateBy,jdbcType=BIGINT},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <insert id="batchInsert" keyColumn="id" keyProperty="id" parameterType="java.util.List" useGeneratedKeys="true">
+    <!--
+      WARNING - @mbg.generated
+      这个节点为代码生成工具生成，请不要修改!
+      @author hewei
+    -->
+    insert into alert_data (iot_id, device_name, nickname, product_key, product_name, function_id, access_location, location_type, physical_location_type, device_description, data_value, alert_rule_id, alert_reason, processing_result, processor_id, processor_name, processing_time, type, status, user_id, create_time, update_time, create_by, update_by, remark)
+    values
+    <foreach collection="list" item="item" separator=",">
+       (#{item.iotId,jdbcType=VARCHAR}, #{item.deviceName,jdbcType=VARCHAR}, #{item.nickname,jdbcType=VARCHAR}, #{item.productKey,jdbcType=VARCHAR}, #{item.productName,jdbcType=VARCHAR}, #{item.functionId,jdbcType=VARCHAR}, #{item.accessLocation,jdbcType=VARCHAR}, #{item.locationType,jdbcType=INTEGER}, #{item.physicalLocationType,jdbcType=INTEGER}, #{item.deviceDescription,jdbcType=VARCHAR}, #{item.dataValue,jdbcType=VARCHAR}, #{item.alertRuleId,jdbcType=BIGINT}, #{item.alertReason,jdbcType=VARCHAR}, #{item.processingResult,jdbcType=VARCHAR}, #{item.processorId,jdbcType=BIGINT}, #{item.processorName,jdbcType=VARCHAR}, #{item.processingTime,jdbcType=TIMESTAMP}, #{item.type,jdbcType=INTEGER}, #{item.status,jdbcType=INTEGER}, #{item.userId,jdbcType=BIGINT}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.updateTime,jdbcType=TIMESTAMP}, #{item.createBy,jdbcType=BIGINT}, #{item.updateBy,jdbcType=BIGINT}, #{item.remark,jdbcType=VARCHAR})
+    </foreach>
+  </insert>
+</mapper>

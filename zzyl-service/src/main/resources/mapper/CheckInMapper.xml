@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zzyl.mapper.CheckInMapper">
+    <resultMap id="BaseResultMap" type="com.zzyl.entity.CheckIn">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="check_in_code" jdbcType="VARCHAR" property="checkInCode"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="elder_id" jdbcType="BIGINT" property="elderId"/>
+        <result column="check_in_time" jdbcType="TIMESTAMP" property="checkInTime"/>
+        <result column="remark" jdbcType="VARCHAR" property="remark"/>
+        <result column="applicat" jdbcType="VARCHAR" property="applicat"/>
+        <result column="dept_no" jdbcType="VARCHAR" property="deptNo"/>
+        <result column="applicat_id" jdbcType="BIGINT" property="applicatId"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="other_apply_info" jdbcType="LONGVARCHAR" property="otherApplyInfo"/>
+        <result column="update_time" property="updateTime"/>
+        <collection property="elderDto" ofType="com.zzyl.dto.ElderDto">
+            <id column="id" jdbcType="BIGINT" property="id"/>
+            <result column="ename" jdbcType="VARCHAR" property="name"/>
+            <result column="image" jdbcType="VARCHAR" property="image"/>
+            <result column="id_card_no" jdbcType="VARCHAR" property="idCardNo"/>
+            <result column="status" jdbcType="INTEGER" property="status"/>
+        </collection>
+        <collection property="bedVo" ofType="com.zzyl.vo.BedVo">
+            <id column="id" property="id"/>
+            <result column="bed_number" property="bedNumber"/>
+            <result column="bed_status" property="bedStatus"/>
+            <result column="room_id" property="roomId"/>
+            <result property="sort" column="sort"/>
+        </collection>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        , check_in_code, title, elder_id, check_in_time, remark, applicat,
+    dept_no, applicat_id, create_time, flow_status, status, update_time
+    </sql>
+    <sql id="Blob_Column_List">
+        other_apply_info
+    </sql>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete
+        from check_in
+        where id = #{id,jdbcType=BIGINT}
+    </delete>
+
+    <insert id="insert" parameterType="com.zzyl.entity.CheckIn" useGeneratedKeys="true" keyProperty="id">
+        insert into check_in (check_in_code, title, elder_id, check_in_time, remark, applicat, dept_no,
+                              applicat_id, create_time, status, other_apply_info, update_time)
+        values (#{checkInCode,jdbcType=VARCHAR}, #{title,jdbcType=VARCHAR}, #{elderId,jdbcType=BIGINT},
+                #{checkInTime,jdbcType=TIMESTAMP}, #{remark,jdbcType=VARCHAR},
+                #{applicat,jdbcType=VARCHAR}, #{deptNo,jdbcType=VARCHAR}, #{applicatId,jdbcType=BIGINT},
+                #{createTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, #{otherApplyInfo,jdbcType=LONGVARCHAR},
+                #{updateTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.zzyl.entity.CheckIn">
+        update check_in
+        <set>
+            <if test="checkInCode != null">
+                check_in_code = #{checkInCode,jdbcType=VARCHAR},
+            </if>
+            <if test="title != null">
+                title = #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="elderId != null">
+                elder_id = #{elderId,jdbcType=BIGINT},
+            </if>
+            <if test="checkInTime != null">
+                check_in_time = #{checkInTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="remark != null">
+                remark = #{remark,jdbcType=VARCHAR},
+            </if>
+            <if test="applicat != null">
+                applicat = #{applicat,jdbcType=VARCHAR},
+            </if>
+            <if test="deptNo != null">
+                dept_no = #{deptNo,jdbcType=VARCHAR},
+            </if>
+            <if test="applicatId != null">
+                applicat_id = #{applicatId,jdbcType=BIGINT},
+                applicat_id = #{applicatId,jdbcType=BIGINT},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="status != null">
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="otherApplyInfo != null">
+                other_apply_info = #{otherApplyInfo,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.zzyl.entity.CheckIn">
+        update check_in
+        set check_in_code = #{checkInCode,jdbcType=VARCHAR},
+            title         = #{title,jdbcType=VARCHAR},
+            elder_id      = #{elderId,jdbcType=BIGINT},
+            check_in_time = #{checkInTime,jdbcType=TIMESTAMP},
+            remark        = #{remark,jdbcType=VARCHAR},
+            applicat      = #{applicat,jdbcType=VARCHAR},
+            dept_no       = #{deptNo,jdbcType=VARCHAR},
+            applicat_id   = #{applicatId,jdbcType=BIGINT},
+            create_time   = #{createTime,jdbcType=TIMESTAMP},
+            status        = #{status,jdbcType=INTEGER}
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectByPage" resultType="com.zzyl.vo.CheckInPageQueryVo">
+        select
+        c.id as id,
+        e.name as elder_name,
+        e.id_card_no as elder_id_card_no,
+        e.bed_number as bed_number,
+        cc.nursing_level_name as nursing_level_name,
+        cc.check_in_start_time as check_in_start_time,
+        cc.check_in_end_time as check_in_end_time,
+        c.applicat as applicat,
+        c.create_time as create_time
+        from check_in c
+        left join elder e on c.elder_id = e.id
+        left join check_in_config as cc on cc.check_in_code = c.check_in_code
+        <where>
+            1=1
+            <if test="elderName != null and elderName != ''">
+                and e.name like #{elderName}
+            </if>
+            <if test="idCardNo != null and idCardNo != ''">
+                and e.id_card_no = #{idCardNo}
+            </if>
+            <if test="status != null ">
+                and c.status = #{status}
+            </if>
+        </where>
+        order by c.create_time desc
+    </select>
+</mapper>
